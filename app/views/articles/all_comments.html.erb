@@ -1,0 +1,7 @@
+<h1>All Comments</h1>
+
+<% @comments.each do |comment| %>
+  <%= render 'comments/comment', comment: comment %>
+<% end %>
+
+<p><%= link_to "Back to Article", article_path(@article), class: "btn" %></p>

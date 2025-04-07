@@ -1,0 +1,33 @@
+<%= form_with model: [article, comment] do |form| %>
+  <% if form.object.errors.any? %>
+    <div style="color: red;">
+      <h4><%= pluralize(form.object.errors.count, "error") %> prohibited this comment from being saved:</h4>
+      <ul>
+        <% form.object.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <%= form.hidden_field :article_id, value: article.id %>
+
+  <p>
+    <%= form.label :commenter %><br>
+    <%= form.text_field :commenter %>
+  </p>
+
+  <p>
+    <%= form.label :body %><br>
+    <%= form.text_area :body %>
+  </p>
+
+  <p>
+    <%= form.label :status %><br>
+    <%= form.select :status, options_for_select(Visible::VALID_STATUSES, comment.status || 'public') %>
+  </p>
+
+  <p>
+    <%= form.submit comment.persisted? ? "Update Comment" : "Create Comment" %>
+  </p>
+<% end %>

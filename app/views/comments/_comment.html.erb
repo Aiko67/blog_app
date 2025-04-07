@@ -1,0 +1,14 @@
+<% unless comment.archived? %>
+  <% if comment.commenter.blank? || comment.body.blank? %>
+  <% else %>
+    <p><strong>Commenter:</strong> <%= comment.commenter %></p>
+    <p><strong>Comment:</strong> <%= comment.body %></p>
+
+    <% if comment.id %>
+      <p>
+        <%= link_to "Edit", edit_article_comment_path(comment.article, comment) %>
+        <%= link_to "Delete", [comment.article, comment], data: { turbo_method: :delete, turbo_confirm: "Are you sure?" } %>
+      </p>
+    <% end %>
+  <% end %>
+<% end %>
