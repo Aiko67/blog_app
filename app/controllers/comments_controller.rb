@@ -1,13 +1,12 @@
 class CommentsController < ApplicationController
-  before_action :set_article, only: [:create, :edit, :update, :destroy]
-  before_action :set_comment, only: [:edit, :update, :destroy]
+  before_action :set_article
+  before_action :set_comment, only: [ :edit, :update, :destroy ]
 
   def create
     @comment = @article.comments.build(comment_params)
 
     if @comment.save
-      flash[:notice] = "Comment successfully created!"
-      redirect_to article_path(@article)
+      redirect_to article_path(@article), notice: "Comment successfully created!"
     else
       flash.now[:alert] = "Failed to save comment. Please check the errors below."
       @comments = @article.comments
